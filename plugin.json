@@ -1,7 +1,21 @@
 {
   "name": "berkeley-callink-engage-finance",
-  "displayName": "Berkeley CalLink & Engage Finance",
+  "displayName": "CalLink & Engage Finance",
   "version": "1.0.0",
-  "description": "Track spending for impact, prevent reconciliation mistakes, and account for every dollar in minutes. The UC Berkeley Haas Evening and Weekend MBA Association VP of Finance uses this system to manage annual budgets, grants, and event P&L.",
-  "license": "MIT"
+  "description": "Student organization finance toolkit for UC Berkeley CalLink and Anthology / CampusLabs Engage: audit balances and encumbrances, validate and pre-fill Purchase Requests, and reconcile budgets with $0.00 variance.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Allan Yeung",
+    "url": "https://github.com/alyeung"
+  },
+  "homepage": "https://github.com/alyeung/berkeley-callink-engage-finance",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alyeung/berkeley-callink-engage-finance"
+  },
+  "suggestedPrompts": [
+    "How much cash is actually left after pending payments, and what came in from tickets and grants?",
+    "Check this reimbursement packet, shrink the PDF under 4 MB if needed, and pre-fill my CalLink Purchase Request before I submit.",
+    "Compare these CalLink rows to our Excel budget, suggest categories, and preview changes before editing."
+  ]
 }

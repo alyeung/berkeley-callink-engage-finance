@@ -1,0 +1,25 @@
+{
+  "name": "berkeley-callink-engage-finance",
+  "owner": {
+    "name": "Allan Yeung",
+    "url": "https://github.com/alyeung"
+  },
+  "metadata": {
+    "description": "Student organization finance skills for UC Berkeley CalLink and Anthology / CampusLabs Engage: balance & encumbrance audits, Purchase Request pre-fill, and Excel budget reconciliation.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "berkeley-callink-engage-finance",
+      "description": "Audit CalLink / Anthology Engage balances and holds, validate and pre-fill Purchase Requests, and reconcile student org budgets with $0.00 variance.",
+      "version": "1.0.0",
+      "source": "./",
+      "license": "MIT",
+      "skills": [
+        "./skills/callink-finance",
+        "./skills/callink-purchase-request",
+        "./skills/budget-reconcile"
+      ]
+    }
+  ]
+}
