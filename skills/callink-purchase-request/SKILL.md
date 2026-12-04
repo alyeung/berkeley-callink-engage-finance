@@ -1,10 +1,11 @@
 ---
 name: callink-purchase-request
+license: MIT
 description: >-
   Use this skill when the user wants to prepare, validate, or fill out a Purchase
-  Request (especially a Student Reimbursement) in UC Berkeley CalLink / Anthology
-  Engage using a logged-in Chrome tab or a copy-paste checklist, pausing before
-  final submission.
+  Request (especially a Student Reimbursement) in UC Berkeley CalLink or Anthology /
+  CampusLabs Engage using a logged-in Chrome tab or a copy-paste checklist, pausing
+  before final submission.
 ---
 
 # CalLink / Anthology Engage Purchase Request Skill

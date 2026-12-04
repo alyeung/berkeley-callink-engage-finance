@@ -1,9 +1,10 @@
 ---
 name: budget-reconcile
+license: MIT
 description: >-
   Use this skill when the user asks to categorize student organization transactions,
-  reconcile CalLink or bank exports against a Budget vs. Actuals spreadsheet, preview
-  portfolio impact, or update and audit a local budget workbook.
+  reconcile CalLink, Anthology Engage, or bank exports against a Budget vs. Actuals
+  spreadsheet, preview portfolio impact, or update and audit a local budget workbook.
 ---
 
 # Student Org Budget Reconciliation Skill

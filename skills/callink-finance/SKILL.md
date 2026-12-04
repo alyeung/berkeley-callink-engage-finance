@@ -1,10 +1,11 @@
 ---
 name: callink-finance
+license: MIT
 description: >-
   Use this skill when the user wants to inspect, extract, parse, or reconcile UC Berkeley
-  CalLink (or Anthology Engage) Finance data — account balances, encumbrances, transactions,
-  purchase requests, or grant accounts — using an authenticated browser session or uploaded
-  screenshots, CSVs, PDFs, or pasted tables.
+  CalLink or Anthology / CampusLabs Engage Finance data — account balances, encumbrances,
+  transactions, purchase requests, or grant accounts — using an authenticated browser session
+  or uploaded screenshots, CSVs, PDFs, or pasted tables.
 ---
 
 # CalLink / Anthology Engage Finance Skill

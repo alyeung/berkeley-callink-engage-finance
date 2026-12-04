@@ -1,0 +1,6 @@
+{
+  "name": "berkeley-callink-engage-finance",
+  "version": "1.0.0",
+  "description": "Student organization finance toolkit for UC Berkeley CalLink and Anthology / CampusLabs Engage.",
+  "contextFileName": "rules/AGENTS.md"
+}
