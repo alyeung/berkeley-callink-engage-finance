@@ -24,13 +24,13 @@ npx skills add alyeung/berkeley-callink-engage-finance
 
 ## Try it now
 
-No browser setup is needed. Drop in a screenshot, PDF, or CSV and ask:
+Drop in a screenshot, PDF, or CSV (no setup needed) and ask:
 
-* *"Find [name]'s reimbursement email in Gmail, confirm their UID in my logged-in browser, and prepare the CalLink Purchase Request."*
 * *"How much cash is left after pending payments?"*
 * *"Check this receipt PDF. Shrink it under 4 MB. Make a Purchase Request checklist."*
 * *"Match these CalLink rows to my Excel budget. Show changes before you edit."*
 * *"Add a $250 mixer expense to `skills/budget-reconcile/examples/sample_budget.xlsx`."*
+* *"Find [name]'s reimbursement email in Gmail, confirm their UID in my logged-in browser, and prepare the CalLink Purchase Request."* *(uses optional Gmail + Chrome)*
 
 ## Dependencies
 
