@@ -9,6 +9,8 @@ import re
 import sys
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parent.parent
 KEBAB_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 ALLOWED_PLUGIN_FIELDS = {
@@ -28,31 +30,36 @@ ALLOWED_LOGO_EXTS = {".png", ".svg", ".jpg", ".jpeg", ".webp"}
 
 def check_frontmatter(skill_md: Path) -> list[str]:
     errors = []
+    rel = skill_md.relative_to(ROOT)
     text = skill_md.read_text(encoding="utf-8")
     if not text.startswith("---\n"):
-        return [f"{skill_md.relative_to(ROOT)}: missing YAML frontmatter"]
+        return [f"{rel}: missing YAML frontmatter"]
     parts = text.split("\n---\n", 1)
     if len(parts) != 2:
-        return [f"{skill_md.relative_to(ROOT)}: unterminated YAML frontmatter"]
+        return [f"{rel}: unterminated YAML frontmatter"]
 
-    fm = parts[0][4:]
-    name_match = re.search(r"^name:\s*(.+?)\s*$", fm, re.MULTILINE)
-    desc_present = bool(re.search(r"^description:\s*.+", fm, re.MULTILINE))
+    try:
+        fm = yaml.safe_load(parts[0][4:])
+    except yaml.YAMLError as exc:
+        return [f"{rel}: invalid YAML frontmatter ({exc})"]
+
+    if not isinstance(fm, dict):
+        return [f"{rel}: frontmatter must be a YAML mapping"]
+
     expected_name = skill_md.parent.name
-
-    if not name_match:
-        errors.append(f"{skill_md.relative_to(ROOT)}: missing 'name' field")
+    name = fm.get("name")
+    if not isinstance(name, str) or not name.strip():
+        errors.append(f"{rel}: missing or empty string 'name' field")
     else:
-        name = name_match.group(1).strip().strip("\"'")
+        name = name.strip()
         if name != expected_name:
-            errors.append(
-                f"{skill_md.relative_to(ROOT)}: name '{name}' != directory '{expected_name}'"
-            )
+            errors.append(f"{rel}: name '{name}' != directory '{expected_name}'")
         if not KEBAB_RE.match(name):
-            errors.append(f"{skill_md.relative_to(ROOT)}: name '{name}' is not kebab-case")
+            errors.append(f"{rel}: name '{name}' is not kebab-case")
 
-    if not desc_present:
-        errors.append(f"{skill_md.relative_to(ROOT)}: missing 'description' field")
+    description = fm.get("description")
+    if not isinstance(description, str) or not description.strip():
+        errors.append(f"{rel}: missing or empty string 'description' field")
     return errors
 
 

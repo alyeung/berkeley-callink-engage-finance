@@ -26,7 +26,7 @@ jobs:
           import sys
 
           tag = os.environ["TAG"]
-          expected = tag.lstrip("v")
+          expected = tag.removeprefix("v")
 
           checks = {
               "plugin.json": json.load(open("plugin.json"))["version"],

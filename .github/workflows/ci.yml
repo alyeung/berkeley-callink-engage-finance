@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - name: Install dependencies
+        run: pip install openpyxl bandit pyyaml
       - name: Run public repo privacy check
         run: python3 scripts/check_privacy.py
       - name: Validate plugin manifests and SKILL.md frontmatter
@@ -28,8 +30,6 @@ jobs:
         run: |
           printf "Date,Request #,Payee,Description,Status,Amount\n2026-11-05,1234567,Example Caterer,Deposit,Approved,-500.00\n" \
             | python3 skills/callink-finance/scripts/parse_callink_export.py --format json
-      - name: Install dependencies
-        run: pip install openpyxl bandit
       - name: Python security scan (bandit)
         run: bandit -q -r scripts skills -ll
       - name: Run unit tests
