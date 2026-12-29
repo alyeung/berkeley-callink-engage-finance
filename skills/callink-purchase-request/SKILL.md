@@ -23,8 +23,9 @@ Before opening or filling the CalLink form, verify every required payee and rece
 1. **Payee Details (Must match the person who paid, NOT the submitting officer):**
    - `First Name` and `Last Name`
    - Physical US mailing address (`Street`, optional `Street Continued`, `City`, `State/Province`, `ZIP/Postal Code` — international mailing addresses are not supported)
-   - Campus `Unique ID (UID)` from the campus directory or CalCentral.
-     - **SID vs. UID Catch:** Reject 10-digit Student IDs (typically starting with `303` or `304`) and never accept an SSN. Campus Directory UIDs are typically shorter (e.g., 6–7 digits). If a payee submits a `303...` or `304...` number, flag it and ask for their Directory UID before filling the form.
+   - Campus `Unique ID (UID)` verified against the **UC Berkeley Campus Directory** (or CalCentral):
+     - **Directory Lookup (Auth-Safe):** When a logged-in Chrome tab is available, open the Campus Directory (`calnet.berkeley.edu/directory` — ask the user to sign in via CalNet/Duo if prompted; never ask for credentials) and search by payee name or `@berkeley.edu` email to confirm the exact UID before filling the form.
+     - **SID vs. UID Catch:** Reject 10-digit Student IDs (typically starting with `303` or `304`) and never accept an SSN. Campus Directory UIDs are typically shorter (e.g., 6–7 digits). If a payee submits a `303...` or `304...` number or does not match the directory, flag it and confirm the Directory UID before filling the form.
    - Campus `.edu` email address (payment notifications go here) and phone number
 2. **Consolidated PDF (`1` file per expense item, strictly `< 4 MB`):**
    - **Itemized merchant receipt:** Vendor name, transaction date, line items, total, and `$0.00` remaining balance (Amazon receipts must show shipped status; hotel folios must show zero balance; rideshares must show traveler name).
