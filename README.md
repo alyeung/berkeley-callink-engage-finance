@@ -1,34 +1,50 @@
-# Berkeley CalLink & Anthology Engage Finance Skills
+# Berkeley CalLink & Engage Finance
 
-Track spending for impact, prevent reconciliation mistakes, and account for every dollar in minutes. Built for UC Berkeley CalLink (Haas EWMBAA) and adaptable to **any campus running Anthology / CampusLabs Engage** to manage annual budgets, grants, reimbursements, and event P&L.
+[![Privacy & Skill Checks](https://github.com/alyeung/berkeley-callink-engage-finance/actions/workflows/ci.yml/badge.svg)](https://github.com/alyeung/berkeley-callink-engage-finance/actions/workflows/ci.yml)
 
-Works with **Claude Code**, **Antigravity**, **Gemini CLI**, **Codex**, **Cursor**, or standalone Python.
+Track club money. Catch errors early. Know where every dollar went.
 
-## Quick Start (2 Minutes — No Browser Setup Required)
+Built for UC Berkeley CalLink (Haas EWMBAA). Works on any campus that uses Anthology / CampusLabs Engage.
 
-Install the skills with whichever tool you use:
+Works with **Claude Code**, **Antigravity**, **Gemini CLI**, **Codex**, **Cursor**, or plain Python.
+
+## Install
+
+Pick one option:
 
 ```bash
-# Universal (Claude Code, Cursor, Codex, Gemini CLI, Antigravity)
+# Universal (Cursor, Codex, Claude Code, Antigravity, Gemini CLI)
 npx skills add alyeung/berkeley-callink-engage-finance
 ```
 
-Or install natively as a plugin:
 * **Claude Code:** `/plugin marketplace add alyeung/berkeley-callink-engage-finance`
-* **Antigravity:** `git clone https://github.com/alyeung/berkeley-callink-engage-finance.git && agy plugin install ./berkeley-callink-engage-finance`
-* **Manual:** Download the ZIP or `git clone` into your private repo's `.agents/skills/` folder.
+* **Antigravity:** `agy plugin install https://github.com/alyeung/berkeley-callink-engage-finance`
+* **Gemini CLI:** `gemini extensions install https://github.com/alyeung/berkeley-callink-engage-finance`
+* **Manual (no CLI):** Download the [latest release](https://github.com/alyeung/berkeley-callink-engage-finance/releases/latest) ZIP and copy `skills/` into `.agents/skills/`.
 
-**Start immediately with screenshots, PDFs, or CSVs**—no MCP or remote debugging needed:
-* *"How much cash is actually left after pending payments, and what came in from tickets and grants?"* (drop a CalLink / Engage Accounts or Transactions screenshot)
-* *"Check this reimbursement packet, shrink the PDF under 4 MB if needed, and give me a copy-paste Purchase Request checklist."* (drop a student's email + receipt PDF)
-* *"Compare these CalLink rows to our Excel budget, suggest categories, and preview changes before editing."*
-* *"Walk me through adding a $250 mixer expense to `skills/budget-reconcile/examples/sample_budget.xlsx`."*
+## Try it now
 
-*(Want the agent to read or pre-fill your live browser tab? See the Chrome setup below.)*
+Drop in a screenshot, PDF, or CSV (no setup needed) and ask:
+
+* *"How much cash is left after pending payments?"*
+* *"Check this receipt PDF. Shrink it under 4 MB. Make a Purchase Request checklist."*
+* *"Match these CalLink rows to my Excel budget. Show changes before you edit."*
+* *"Add a $250 mixer expense to `skills/budget-reconcile/examples/sample_budget.xlsx`."*
+* *"Find [name]'s reimbursement email in Gmail, confirm their UID in my logged-in browser, and prepare the CalLink Purchase Request."* *(uses optional Gmail + Chrome)*
+
+## Dependencies
+
+No installs are needed for screenshots or CSVs. Install only what you use:
+
+* **Excel scripts:** `pip install openpyxl`
+* **Shrink PDFs under 4 MB:** `pip install pypdf`
+* **Live Chrome tab:** `chrome-devtools-mcp` + Chrome `144+` (CalLink and UID lookup)
+* **Gmail lookup:** Gmail plugin or MCP server
+* **Contributors / CI:** `pip install pyyaml bandit`
 
 ## Sample Output ([`sample_budget.xlsx`](skills/budget-reconcile/examples/sample_budget.xlsx))
 
-Separates **Expenses (Out)**, **Revenue & Grants (In)**, and **Net Spent** while reconciling `MISC`, `GRSO` grants, `Encumbered` holds, and a `$0.00` bank tie-out:
+Money out and money in stay separate. Grants are never counted twice.
 
 | Line Item | Approved (Net) | Expenses (Out) | Revenue & Grants (In) | Net Spent | Remaining | Status |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
@@ -39,22 +55,22 @@ Separates **Expenses (Out)**, **Revenue & Grants (In)**, and **Net Spent** while
 
 ## What's Inside
 
-| Component | Purpose |
+| Part | What it does |
 | :--- | :--- |
-| [`skills/callink-finance`](skills/callink-finance/SKILL.md) | Reads CalLink / Anthology Engage balances, holds, ticket sales, grants, and recent expenses from screenshots, CSVs, or a live Chrome tab. |
-| [`skills/callink-purchase-request`](skills/callink-purchase-request/SKILL.md) | Validates student reimbursement packets and pre-fills the CalLink / Engage Create Purchase Request form, pausing before Submit. |
-| [`skills/budget-reconcile`](skills/budget-reconcile/SKILL.md) | Maps Engage activity to Excel categories, tracks `Cleared`/`Encumbered`/`Unapproved` status, and runs a `$0.00` variance check. |
-| [`rules/AGENTS.md`](rules/AGENTS.md) | Finance & reconciliation guardrails (auth safety, step-by-step confirmation, plain-English reporting). |
+| [`skills/callink-finance`](skills/callink-finance/SKILL.md) | Reads balances, holds, ticket sales, grants, and expenses from screenshots, CSVs, or Chrome. |
+| [`skills/callink-purchase-request`](skills/callink-purchase-request/SKILL.md) | Checks receipts and fills the Purchase Request form. Stops before Submit. |
+| [`skills/budget-reconcile`](skills/budget-reconcile/SKILL.md) | Maps rows to Excel categories and checks for a `$0.00` gap. |
+| [`rules/AGENTS.md`](rules/AGENTS.md) | Safety rules: no passwords, confirm before editing, plain words. |
 
-## Security & Privacy
+## Safety & Privacy
 
-* **You handle campus SSO + Duo 2FA:** Skills never ask for or store passwords or cookies, and only read a browser tab after you log in (or screenshots/CSVs you share).
-* **Keep real numbers private:** Store real spreadsheets, contracts, and account numbers in a **private** repo, and see [CONTRIBUTING.md](CONTRIBUTING.md) to run `python3 scripts/check_privacy.py` before pushing public changes.
+* **You log in yourself.** These skills never ask for passwords, Duo codes, or cookies.
+* **Keep real data private.** Put real budgets, receipts, and contracts in a **private** repo. Run `python3 scripts/check_privacy.py` before you push public edits. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 <details>
-<summary>Optional: Live Chrome tab setup &amp; standalone Python scripts</summary>
+<summary>Optional: Live Chrome tab &amp; Python scripts</summary>
 
-**Live Chrome tab (`chrome-devtools-mcp`):** Add to `.mcp.json`, `~/.claude.json`, or `~/.gemini/config/mcp_config.json`, enable **Remote debugging** in Chrome `144+` at `chrome://inspect/#remote-debugging`, and log into CalLink / Engage before asking questions:
+**Live Chrome tab (`chrome-devtools-mcp`):** Add this to `.mcp.json`, `~/.claude.json`, or `~/.gemini/config/mcp_config.json`. Turn on **Remote debugging** in Chrome `144+` at `chrome://inspect/#remote-debugging`, then log into CalLink or Engage first.
 
 ```json
 {
@@ -67,7 +83,7 @@ Separates **Expenses (Out)**, **Revenue & Grants (In)**, and **Net Spent** while
 }
 ```
 
-**Standalone Python (`openpyxl` required for Excel scripts):**
+**Python scripts (`openpyxl` is needed for Excel):**
 
 ```bash
 python3 skills/callink-finance/scripts/parse_callink_export.py export.csv --format markdown
