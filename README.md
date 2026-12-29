@@ -2,29 +2,15 @@
 
 [![Privacy & Skill Checks](https://github.com/alyeung/berkeley-callink-engage-finance/actions/workflows/ci.yml/badge.svg)](https://github.com/alyeung/berkeley-callink-engage-finance/actions/workflows/ci.yml)
 
-Student organization finance and budget reconciliation skills for CalLink / Anthology Engage, used by the UC Berkeley Haas [Evening & Weekend MBA Association (EWMBAA)](https://haas.campusgroups.com/EWMBAA/about/).
+Check how much cash your club really has left. Pre-fill CalLink Purchase Requests before you submit. Reconcile Excel budgets with `$0.00` unexplained gap.
 
-Works on any campus that uses Anthology / CampusLabs Engage.
-
-Works with **Claude Code**, **Antigravity**, **Gemini CLI**, **Codex**, **Cursor**, or plain Python.
+Built for UC Berkeley CalLink and any campus on Anthology / CampusLabs Engage. Started by the Haas [Evening & Weekend MBA Association (EWMBAA)](https://haas.campusgroups.com/EWMBAA/about/).
 
 For UC Berkeley Graduate Assembly (GA) grant proposals and 3-step student reimbursement prep, see [`berkeley-ga-funding-expenses`](https://github.com/alyeung/berkeley-ga-funding-expenses).
 
-## Install
+Works with **Claude Code**, **Antigravity**, **Gemini CLI**, **Codex**, **Cursor**, or plain Python.
 
-Pick one option:
-
-```bash
-# Universal (Cursor, Codex, Claude Code, Antigravity, Gemini CLI)
-npx skills add alyeung/berkeley-callink-engage-finance
-```
-
-* **Claude Code:** `/plugin marketplace add alyeung/berkeley-callink-engage-finance`
-* **Antigravity:** `agy plugin install https://github.com/alyeung/berkeley-callink-engage-finance`
-* **Gemini CLI:** `gemini extensions install https://github.com/alyeung/berkeley-callink-engage-finance`
-* **Manual (no CLI):** Download the [latest release](https://github.com/alyeung/berkeley-callink-engage-finance/releases/latest) ZIP and copy `skills/` into `.agents/skills/`.
-
-## Try it now
+## Try It Now
 
 Drop in a screenshot, PDF, or CSV (no setup needed) and ask:
 
@@ -34,15 +20,7 @@ Drop in a screenshot, PDF, or CSV (no setup needed) and ask:
 * *"Add a $250 mixer expense to `skills/budget-reconcile/examples/sample_budget.xlsx`."*
 * *"Find [name]'s reimbursement email in Gmail, confirm their UID in my logged-in browser, and prepare the CalLink Purchase Request."* *(uses optional Gmail + Chrome)*
 
-## Dependencies
-
-No installs are needed for screenshots or CSVs. Install only what you use:
-
-* **Excel scripts:** `pip install openpyxl`
-* **Shrink PDFs under 4 MB:** `pip install pypdf`
-* **Live Chrome tab:** `chrome-devtools-mcp` + Chrome `144+` (CalLink and UID lookup)
-* **Gmail lookup:** Gmail plugin or MCP server
-* **Contributors / CI:** `pip install pyyaml bandit`
+---
 
 ## Sample Output ([`sample_budget.xlsx`](skills/budget-reconcile/examples/sample_budget.xlsx))
 
@@ -55,7 +33,25 @@ Money out and money in stay separate. Grants are never counted twice.
 | **Signature Events** | `$1,000.00` | `$1,200.00` | `$1,000.00` | `$200.00` | `$800.00` | On Track |
 | **Campus Sponsor Grant** | `$0.00` | `$400.00` | `$0.00` | `$400.00` | `-$400.00` | Pending Reimb. |
 
-## What's Inside
+---
+
+## Install
+
+Pick one tool:
+
+```bash
+# Works with Claude Code, Antigravity, Gemini CLI, Codex, and Cursor
+npx skills add alyeung/berkeley-callink-engage-finance
+```
+
+* **Claude Code:** `/plugin marketplace add alyeung/berkeley-callink-engage-finance`
+* **Antigravity:** `agy plugin install https://github.com/alyeung/berkeley-callink-engage-finance`
+* **Gemini CLI:** `gemini extensions install https://github.com/alyeung/berkeley-callink-engage-finance`
+* **Manual (no CLI):** Download the [latest release](https://github.com/alyeung/berkeley-callink-engage-finance/releases/latest) ZIP and copy `skills/` into `.agents/skills/`.
+
+---
+
+## What It Does
 
 | Part | What it does |
 | :--- | :--- |
@@ -63,6 +59,20 @@ Money out and money in stay separate. Grants are never counted twice.
 | [`skills/callink-purchase-request`](skills/callink-purchase-request/SKILL.md) | Checks receipts and fills the Purchase Request form. Stops before Submit. |
 | [`skills/budget-reconcile`](skills/budget-reconcile/SKILL.md) | Maps rows to Excel categories and checks for a `$0.00` gap. |
 | [`rules/AGENTS.md`](rules/AGENTS.md) | Safety rules: no passwords, confirm before editing, plain words. |
+
+---
+
+## Dependencies
+
+No installs are needed for screenshots or CSVs. Install only what you use:
+
+* **Excel scripts:** `pip install openpyxl`
+* **Shrink PDFs under 4 MB:** `pip install pypdf`
+* **Live Chrome tab:** `chrome-devtools-mcp` + Chrome `144+` (CalLink and UID lookup)
+* **Gmail lookup:** Gmail plugin or MCP server
+* **Contributors / CI:** `pip install pyyaml bandit`
+
+---
 
 ## Safety & Privacy
 
