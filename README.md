@@ -8,6 +8,8 @@ Works on any campus that uses Anthology / CampusLabs Engage.
 
 Works with **Claude Code**, **Antigravity**, **Gemini CLI**, **Codex**, **Cursor**, or plain Python.
 
+For UC Berkeley Graduate Assembly (GA) grant proposals and 3-step student reimbursement prep, see [`berkeley-ga-funding-expenses`](https://github.com/alyeung/berkeley-ga-funding-expenses).
+
 ## Install
 
 Pick one option:
