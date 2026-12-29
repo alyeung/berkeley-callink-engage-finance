@@ -1,0 +1,58 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Verify tag matches manifest versions
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+
+          tag = os.environ["TAG"]
+          expected = tag.removeprefix("v")
+
+          checks = {
+              "plugin.json": json.load(open("plugin.json"))["version"],
+              "gemini-extension.json": json.load(open("gemini-extension.json"))["version"],
+          }
+          mp = json.load(open(".claude-plugin/marketplace.json"))
+          checks[".claude-plugin/marketplace.json (metadata.version)"] = mp["metadata"]["version"]
+          checks[".claude-plugin/marketplace.json (plugins[0].version)"] = mp["plugins"][0]["version"]
+
+          mismatches = {k: v for k, v in checks.items() if v != expected}
+          if mismatches:
+              print(f"Tag {tag} expects version {expected}, but found mismatches:")
+              for k, v in mismatches.items():
+                  print(f"  - {k}: {v}")
+              sys.exit(1)
+          print(f"[OK] All manifest versions match {tag} ({expected}).")
+          PY
+      - name: Run public repo privacy check
+        run: python3 scripts/check_privacy.py
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; skipping."
+          else
+            gh release create "$TAG" --title "$TAG" --generate-notes
+          fi
