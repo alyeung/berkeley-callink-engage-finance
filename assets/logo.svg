@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Berkeley CalLink Finance logo">
-  <!-- Rounded ledger card with ~10% transparent margin and high-contrast border for light & dark themes -->
-  <rect x="14" y="14" width="100" height="100" rx="22" fill="#003262" stroke="#FDB515" stroke-width="4"/>
-  <!-- Ledger / document lines -->
-  <rect x="30" y="34" width="44" height="8" rx="4" fill="#FFFFFF" opacity="0.95"/>
-  <rect x="30" y="52" width="36" height="7" rx="3.5" fill="#FFFFFF" opacity="0.75"/>
-  <rect x="30" y="68" width="30" height="7" rx="3.5" fill="#FFFFFF" opacity="0.75"/>
-  <!-- Gold coin / verified badge -->
-  <circle cx="88" cy="84" r="20" fill="#FDB515" stroke="#003262" stroke-width="3"/>
-  <!-- Crisp check mark inside coin -->
-  <path d="M79 84.5l6 6 12-13" fill="none" stroke="#003262" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Berkeley Blue rounded badge with crisp gold ring for light & dark themes -->
+  <rect x="12" y="12" width="104" height="104" rx="24" fill="#003262" stroke="#FDB515" stroke-width="4.5"/>
+  <!-- Balanced ledger lines -->
+  <rect x="30" y="34" width="46" height="9" rx="4.5" fill="#FFFFFF"/>
+  <rect x="30" y="53" width="38" height="8" rx="4" fill="#FFFFFF" opacity="0.82"/>
+  <rect x="30" y="71" width="28" height="8" rx="4" fill="#FFFFFF" opacity="0.65"/>
+  <!-- Verified reconciliation coin badge -->
+  <circle cx="88" cy="85" r="21" fill="#FDB515" stroke="#003262" stroke-width="4"/>
+  <path d="M78.5 85.5l6.5 6.5 13-14" fill="none" stroke="#003262" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
