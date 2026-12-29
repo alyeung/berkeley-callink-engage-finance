@@ -32,14 +32,15 @@ No browser setup is needed. Drop in a screenshot, PDF, or CSV and ask:
 * *"Match these CalLink rows to my Excel budget. Show changes before you edit."*
 * *"Add a $250 mixer expense to `skills/budget-reconcile/examples/sample_budget.xlsx`."*
 
-## Optional Tools
+## Dependencies
 
-No installs are needed for screenshots or CSVs. Add only what you use:
+No installs are needed for screenshots or CSVs. Install only what you use:
 
 * **Excel scripts:** `pip install openpyxl`
 * **Shrink PDFs under 4 MB:** `pip install pypdf`
-* **Live Chrome tab:** `chrome-devtools-mcp` + Chrome `144+` (reads CalLink, confirms payee UID on a logged-in campus directory page, and pre-fills forms)
-* **Gmail lookup:** Gmail plugin or MCP server (optional, to pull receipt emails directly)
+* **Live Chrome tab:** `chrome-devtools-mcp` + Chrome `144+` (CalLink and UID lookup)
+* **Gmail lookup:** Gmail plugin or MCP server
+* **Contributors / CI:** `pip install pyyaml bandit`
 
 ## Sample Output ([`sample_budget.xlsx`](skills/budget-reconcile/examples/sample_budget.xlsx))
 
