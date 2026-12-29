@@ -2,9 +2,9 @@
 
 [![Privacy & Skill Checks](https://github.com/alyeung/berkeley-callink-engage-finance/actions/workflows/ci.yml/badge.svg)](https://github.com/alyeung/berkeley-callink-engage-finance/actions/workflows/ci.yml)
 
-Track club money. Catch errors early. Know where every dollar went.
+Student organization finance and budget reconciliation skills for CalLink / Anthology Engage, used by the UC Berkeley Haas [Evening & Weekend MBA Association (EWMBAA)](https://haas.campusgroups.com/EWMBAA/about/).
 
-Built for UC Berkeley CalLink (Haas EWMBAA). Works on any campus that uses Anthology / CampusLabs Engage.
+Works on any campus that uses Anthology / CampusLabs Engage.
 
 Works with **Claude Code**, **Antigravity**, **Gemini CLI**, **Codex**, **Cursor**, or plain Python.
 
