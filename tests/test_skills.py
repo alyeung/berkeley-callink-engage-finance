@@ -3,6 +3,7 @@
 
 import contextlib
 import io
+import json
 import shutil
 import sys
 import tempfile
@@ -146,6 +147,25 @@ class TestAuditLedger(unittest.TestCase):
         rc, out = self._run_audit()
         self.assertEqual(rc, 1)
         self.assertIn("Bank reconciliation variance detected", out)
+
+
+class TestPluginManifests(unittest.TestCase):
+    def test_manifests_exist_and_align(self):
+        plugin = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
+        mp = json.loads(
+            (ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8")
+        )
+        gem = json.loads((ROOT / "gemini-extension.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(plugin["name"], "berkeley-callink")
+        self.assertEqual(mp["name"], plugin["name"])
+        self.assertEqual(mp["plugins"][0]["name"], plugin["name"])
+        self.assertEqual(gem["name"], plugin["name"])
+        self.assertEqual(plugin["version"], mp["metadata"]["version"])
+        self.assertEqual(plugin["version"], mp["plugins"][0]["version"])
+        self.assertEqual(plugin["version"], gem["version"])
+        self.assertTrue((ROOT / plugin["logo"]).is_file())
+        self.assertTrue((ROOT / gem["contextFileName"]).is_file())
 
 
 if __name__ == "__main__":

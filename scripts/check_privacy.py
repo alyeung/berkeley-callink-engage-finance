@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Pre-commit / pre-push privacy check for berkeley-callink-engage-finance.
+Pre-commit / pre-push privacy check for berkeley-callink.
 Flags accidental real emails, chartstrings, CalLink request IDs, or non-sample spreadsheets/PDFs.
 """
 
