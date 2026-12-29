@@ -26,7 +26,7 @@ npx skills add alyeung/berkeley-callink-engage-finance
 
 No browser setup is needed. Drop in a screenshot, PDF, or CSV and ask:
 
-* *"Find [name]'s reimbursement email in Gmail, check the receipt PDF, and prepare the CalLink Purchase Request."*
+* *"Find [name]'s reimbursement email in Gmail, confirm their UID in my logged-in browser, and prepare the CalLink Purchase Request."*
 * *"How much cash is left after pending payments?"*
 * *"Check this receipt PDF. Shrink it under 4 MB. Make a Purchase Request checklist."*
 * *"Match these CalLink rows to my Excel budget. Show changes before you edit."*
@@ -38,7 +38,7 @@ No installs are needed for screenshots or CSVs. Add only what you use:
 
 * **Excel scripts:** `pip install openpyxl`
 * **Shrink PDFs under 4 MB:** `pip install pypdf`
-* **Live Chrome tab:** `chrome-devtools-mcp` + Chrome `144+`
+* **Live Chrome tab:** `chrome-devtools-mcp` + Chrome `144+` (reads CalLink, confirms payee UID on a logged-in campus directory page, and pre-fills forms)
 * **Gmail lookup:** Gmail plugin or MCP server (optional, to pull receipt emails directly)
 
 ## Sample Output ([`sample_budget.xlsx`](skills/budget-reconcile/examples/sample_budget.xlsx))
