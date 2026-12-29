@@ -1,4 +1,4 @@
-# Code Review Style Guide — berkeley-callink-engage-finance
+# Code Review Style Guide — berkeley-callink
 
 This is a **public, reusable** plugin and skill repository for UC Berkeley CalLink / Anthology Engage finance workflows.
 

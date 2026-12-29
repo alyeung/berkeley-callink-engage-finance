@@ -1,6 +1,6 @@
 {
-  "name": "berkeley-callink-engage-finance",
-  "displayName": "CalLink & Engage Finance",
+  "name": "berkeley-callink",
+  "displayName": "Berkeley CalLink Finance",
   "version": "1.0.0",
   "description": "Student organization finance toolkit for UC Berkeley CalLink and Anthology / CampusLabs Engage: audit balances and encumbrances, validate and pre-fill Purchase Requests, and reconcile budgets with $0.00 variance.",
   "logo": "assets/logo.svg",

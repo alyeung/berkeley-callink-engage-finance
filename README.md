@@ -1,4 +1,4 @@
-# Berkeley CalLink & Engage Finance
+# Berkeley CalLink Finance
 
 [![Privacy & Skill Checks](https://github.com/alyeung/berkeley-callink-engage-finance/actions/workflows/ci.yml/badge.svg)](https://github.com/alyeung/berkeley-callink-engage-finance/actions/workflows/ci.yml)
 
@@ -6,7 +6,7 @@ Check how much cash your club really has left. Pre-fill CalLink Purchase Request
 
 Built for UC Berkeley CalLink and any campus on Anthology / CampusLabs Engage. Started by the Haas [Evening & Weekend MBA Association (EWMBAA)](https://haas.campusgroups.com/EWMBAA/about/).
 
-For UC Berkeley Graduate Assembly (GA) grant proposals and 3-step student reimbursement prep, see [`berkeley-ga-funding-expenses`](https://github.com/alyeung/berkeley-ga-funding-expenses).
+For UC Berkeley Graduate Assembly (GA) grant proposals and 3-step student reimbursement prep, see [`berkeley-ga`](https://github.com/alyeung/berkeley-ga-funding-expenses).
 
 Works with **Claude Code**, **Antigravity**, **Gemini CLI**, **Codex**, **Cursor**, or plain Python.
 

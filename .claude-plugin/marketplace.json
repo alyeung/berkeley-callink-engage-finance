@@ -1,5 +1,5 @@
 {
-  "name": "berkeley-callink-engage-finance",
+  "name": "berkeley-callink",
   "owner": {
     "name": "Allan Yeung",
     "url": "https://github.com/alyeung"
@@ -10,7 +10,7 @@
   },
   "plugins": [
     {
-      "name": "berkeley-callink-engage-finance",
+      "name": "berkeley-callink",
       "description": "Audit CalLink / Anthology Engage balances and holds, validate and pre-fill Purchase Requests, and reconcile student org budgets with $0.00 variance.",
       "version": "1.0.0",
       "source": "./",
